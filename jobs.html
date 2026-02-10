@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Browse all Sri Lanka Government Gazette job vacancies. Filter by ministry, location, and job type.">
+    <title>All Jobs | SL Gazette Jobs</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0f172a',
+                        secondary: '#334155',
+                        accent: '#3b82f6',
+                        glass: 'rgba(255, 255, 255, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 text-slate-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/70 backdrop-blur-md border-b border-gray-200" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                <span class="bg-blue-600 text-white p-1 rounded-lg"><i class="fas fa-file-contract"></i></span>
+                SL Gazette
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-slate-600 hover:text-blue-600 font-medium transition">Home</a>
+                <a href="jobs.html" class="text-blue-600 font-medium transition">All Jobs</a>
+                <a href="index.html#categories"
+                    class="text-slate-600 hover:text-blue-600 font-medium transition">Categories</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-2xl text-slate-700" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <a href="#"
+                    class="hidden md:block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full font-medium transition shadow-lg shadow-blue-500/30">
+                    Post a Job
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100 absolute w-full" id="mobile-menu">
+            <div class="px-6 py-4 flex flex-col space-y-4">
+                <a href="index.html" class="block text-slate-700 font-medium hover:text-blue-600">Home</a>
+                <a href="jobs.html" class="block text-blue-600 font-medium">All Jobs</a>
+                <a href="index.html#categories"
+                    class="block text-slate-700 font-medium hover:text-blue-600">Categories</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white pt-32 pb-16">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Search Government Vacancies</h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Find the perfect role by exploring industries and
+                departments.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 flex flex-col md:flex-row gap-8">
+
+        <!-- Sidebar Filters -->
+        <aside class="w-full md:w-1/4 h-fit sticky top-24">
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-lg text-slate-900">Filters</h3>
+                    <button id="clear-filters" class="text-sm text-blue-600 hover:underline">Clear All</button>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-slate-700 mb-3 text-sm uppercase tracking-wide">Category</h4>
+                    <div class="space-y-2 filter-group" data-filter-type="category">
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" value="administration"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 filter-checkbox">
+                            <span class="text-slate-600 group-hover:text-blue-600 transition">Administration</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" value="education"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 filter-checkbox">
+                            <span class="text-slate-600 group-hover:text-blue-600 transition">Education</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" value="it"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 filter-checkbox">
+                            <span class="text-slate-600 group-hover:text-blue-600 transition">IT / Technology</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" value="health"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 filter-checkbox">
+                            <span class="text-slate-600 group-hover:text-blue-600 transition">Health</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" value="engineering"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 filter-checkbox">
+                            <span class="text-slate-600 group-hover:text-blue-600 transition">Engineering</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Location Filter -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-slate-700 mb-3 text-sm uppercase tracking-wide">Location</h4>
+                    <div class="space-y-2 filter-group" data-filter-type="location">
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" value="colombo"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 filter-checkbox">
+                            <span class="text-slate-600 group-hover:text-blue-600 transition">Colombo</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" value="kandy"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 filter-checkbox">
+                            <span class="text-slate-600 group-hover:text-blue-600 transition">Kandy</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" value="nationwide"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 filter-checkbox">
+                            <span class="text-slate-600 group-hover:text-blue-600 transition">Nationwide</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer group">
+                            <input type="checkbox" value="galle"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 filter-checkbox">
+                            <span class="text-slate-600 group-hover:text-blue-600 transition">Galle</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="apply-filters"
+                    class="w-full bg-blue-600 text-white font-medium py-3 rounded-lg hover:bg-blue-700 transition">Apply
+                    Filters</button>
+            </div>
+        </aside>
+
+        <!-- Job Listings -->
+        <section class="w-full md:w-3/4">
+            <div class="flex justify-between items-center mb-6">
+                <p class="text-slate-500">Showing <span class="font-bold text-slate-900" id="job-count">3</span> Jobs
+                </p>
+                <select
+                    class="bg-white border border-gray-200 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5">
+                    <option>Sort by: Newest</option>
+                    <option>Sort by: Oldest</option>
+                    <option>Sort by: Salary</option>
+                </select>
+            </div>
+
+            <div class="space-y-4" id="jobs-container">
+                <!-- Job Cards will be dynamically inserted here -->
+                <div id="loading" class="text-center py-10">
+                    <i class="fas fa-spinner fa-spin text-4xl text-blue-600"></i>
+                    <p class="mt-4 text-slate-500">Loading jobs...</p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center mt-12 gap-2">
+                <button
+                    class="w-10 h-10 rounded-lg flex items-center justify-center border border-gray-200 text-slate-500 hover:bg-gray-50 transition"><i
+                        class="fas fa-chevron-left"></i></button>
+                <button
+                    class="w-10 h-10 rounded-lg flex items-center justify-center bg-blue-600 text-white font-bold transition">1</button>
+                <button
+                    class="w-10 h-10 rounded-lg flex items-center justify-center border border-gray-200 text-slate-500 hover:bg-gray-50 transition">2</button>
+                <button
+                    class="w-10 h-10 rounded-lg flex items-center justify-center border border-gray-200 text-slate-500 hover:bg-gray-50 transition">3</button>
+                <span class="w-10 h-10 rounded-lg flex items-center justify-center text-slate-400">...</span>
+                <button
+                    class="w-10 h-10 rounded-lg flex items-center justify-center border border-gray-200 text-slate-500 hover:bg-gray-50 transition"><i
+                        class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2026 SL Gazette Jobs. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./assets/js/main.js"></script>
+</body>
+
+</html>

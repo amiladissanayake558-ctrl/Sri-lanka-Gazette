@@ -1,0 +1,41 @@
+[
+    {
+        "id": 1,
+        "title": "Administrative Officer",
+        "ministry": "Ministry of Public Administration",
+        "location": "Colombo",
+        "type": "Full Time",
+        "salary": "Rs. 45,000 - 65,000",
+        "category": "administration",
+        "posted": "2 hours ago",
+        "badge": "NEW",
+        "icon": "fas fa-university",
+        "color": "blue"
+    },
+    {
+        "id": 2,
+        "title": "IT Assistant",
+        "ministry": "Department of Census and Statistics",
+        "location": "Nationwide",
+        "type": "Contract",
+        "salary": "Rs. 35,000",
+        "category": "it",
+        "posted": "5 hours ago",
+        "badge": "NEW",
+        "icon": "fas fa-laptop-code",
+        "color": "purple"
+    },
+    {
+        "id": 3,
+        "title": "Assistant Teacher",
+        "ministry": "Ministry of Education",
+        "location": "Kandy",
+        "type": "Permanent",
+        "salary": "Rs. 42,000",
+        "category": "education",
+        "posted": "1 day ago",
+        "badge": "HOT",
+        "icon": "fas fa-chalkboard-teacher",
+        "color": "orange"
+    }
+]

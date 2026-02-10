@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job | SL Gazette Jobs</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0f172a',
+                        secondary: '#334155',
+                        accent: '#3b82f6',
+                        glass: 'rgba(255, 255, 255, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 text-slate-800 font-sans antialiased">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/70 backdrop-blur-md border-b border-gray-200" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                <span class="bg-blue-600 text-white p-1 rounded-lg"><i class="fas fa-file-contract"></i></span>
+                SL Gazette
+            </a>
+
+            <a href="index.html" class="text-slate-600 hover:text-blue-600 font-medium transition">Back to Home</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white pt-32 pb-16">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Post a New Job</h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Fill the details to generate the job entry for your
+                website.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+        <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+            <form id="job-form">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-slate-700 font-bold mb-2">Job Title</label>
+                        <input type="text" id="title"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition"
+                            placeholder="e.g. Administrative Officer" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-700 font-bold mb-2">Ministry / Department</label>
+                        <input type="text" id="ministry"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition"
+                            placeholder="e.g. Ministry of Public Administration" required>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2">Location</label>
+                            <input type="text" id="location"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition"
+                                placeholder="e.g. Colombo" required>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2">Job Type</label>
+                            <select id="type"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition">
+                                <option>Full Time</option>
+                                <option>Part Time</option>
+                                <option>Contract</option>
+                                <option>Permanent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2">Category</label>
+                            <select id="category"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition">
+                                <option value="administration">Administration</option>
+                                <option value="education">Education</option>
+                                <option value="health">Health</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="it">IT / Technology</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2">Salary</label>
+                            <input type="text" id="salary"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition"
+                                placeholder="e.g. Rs. 45,000" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2">Badge</label>
+                            <select id="badge"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition">
+                                <option value="NEW">NEW</option>
+                                <option value="HOT">HOT</option>
+                                <option value="">None</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2">Color Theme</label>
+                            <select id="color"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition">
+                                <option value="blue">Blue</option>
+                                <option value="purple">Purple</option>
+                                <option value="orange">Orange</option>
+                                <option value="green">Green</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold transition shadow-lg shadow-blue-500/30">
+                        Generate Job JSON
+                    </button>
+                </div>
+            </form>
+
+            <div id="result-area" class="mt-8 hidden">
+                <h3 class="font-bold text-slate-900 mb-2">Generated Job Data:</h3>
+                <p class="text-sm text-slate-500 mb-4">
+                    1. Open <code>assets/data/jobs.json</code><br>
+                    2. Paste the code below inside the list (<code>[...]</code>), after the last <code>}</code>.<br>
+                    3. Make sure to add a comma <code>,</code> before pasting if it's not the first item.
+                </p>
+                <div class="relative">
+                    <pre class="bg-slate-900 text-slate-300 p-4 rounded-xl overflow-x-auto text-sm"
+                        id="json-output"></pre>
+                    <button id="copy-btn"
+                        class="absolute top-2 right-2 bg-white/10 hover:bg-white/20 text-white px-3 py-1 rounded text-xs transition">Copy</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('job-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const job = {
+                id: Date.now(), // simple unique id
+                title: document.getElementById('title').value,
+                ministry: document.getElementById('ministry').value,
+                location: document.getElementById('location').value,
+                type: document.getElementById('type').value,
+                salary: document.getElementById('salary').value,
+                category: document.getElementById('category').value,
+                posted: "Just now",
+                badge: document.getElementById('badge').value,
+                icon: "fas fa-briefcase", // defaulting icon for now
+                color: document.getElementById('color').value
+            };
+
+            const jsonString = JSON.stringify(job, null, 4);
+
+            const resultArea = document.getElementById('result-area');
+            const jsonOutput = document.getElementById('json-output');
+
+            resultArea.classList.remove('hidden');
+            jsonOutput.textContent = jsonString;
+
+            // Scroll to result
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', () => {
+            const jsonOutput = document.getElementById('json-output');
+            navigator.clipboard.writeText(jsonOutput.textContent).then(() => {
+                const btn = document.getElementById('copy-btn');
+                btn.textContent = "Copied!";
+                setTimeout(() => btn.textContent = "Copy", 2000);
+            });
+        });
+    </script>
+</body>
+
+</html>
